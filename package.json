@@ -9,6 +9,7 @@
     "prep:assets": "node scripts/prep-assets.mjs",
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "deploy": "npm run build && node scripts/deploy.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

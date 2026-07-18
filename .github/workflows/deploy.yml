@@ -1,8 +1,14 @@
 name: Deploy to GitHub Pages
 
+# Manual-only for now. GitHub Actions is unavailable on this account (billing),
+# so jobs never start and an automatic push trigger would just post a failed run
+# on every commit. Deployment currently happens via `npm run deploy`, which
+# builds locally and pushes to the gh-pages branch.
+#
+# When Actions is available again:
+#   1. add back the `push: branches: [main]` trigger below
+#   2. set Pages Source to "GitHub Actions" instead of the gh-pages branch
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 # Required by actions/deploy-pages.
