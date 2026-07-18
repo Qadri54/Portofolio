@@ -1,0 +1,40 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  /** Skip the 12-column split and run content the full container width.
+   *  Used by the featured project, whose sub-blocks span edge to edge. */
+  wide?: boolean;
+  /** Suppress the bottom hairline on the last section before the footer. */
+  last?: boolean;
+}
+
+const { id, label, wide = false, last = false } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<section id={id} aria-labelledby={headingId} class:list={[!last && 'border-b border-line']}>
+  <div class="mx-auto w-full max-w-page px-6 py-20 md:px-10 md:py-28">
+    {
+      wide ? (
+        <>
+          <h2 id={headingId} class="eyebrow mb-10 block">
+            {label}
+          </h2>
+          <slot />
+        </>
+      ) : (
+        <div class="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-12">
+          <div class="lg:col-span-3">
+            <h2 id={headingId} class="eyebrow lg:sticky lg:top-24 lg:block">
+              {label}
+            </h2>
+          </div>
+          <div class="lg:col-span-8 lg:col-start-5">
+            <slot />
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>

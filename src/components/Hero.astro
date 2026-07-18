@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import ExternalLink from './ExternalLink.astro';
+
+const { eyebrow, name, role, tagline, location, phone, phoneHref, focus, photo, ctas } =
+  profile.hero;
+
+const meta = [
+  { key: 'Location', value: location },
+  { key: 'Phone', value: phone, href: phoneHref },
+  { key: 'Focus', value: focus },
+];
+
+// Bordered links with no fill — the border IS the affordance, so it uses
+// line-strong (3.45:1) rather than the decorative hairline.
+const ctaClass =
+  'inline-flex items-center gap-1.5 border border-line-strong px-4 py-2.5 text-meta text-fg transition-colors duration-150 ease-out-subtle hover:border-accent hover:text-accent';
+---
+
+<section id="top" class="border-b border-line">
+  <div
+    class="mx-auto flex min-h-[85svh] w-full max-w-page flex-col justify-center px-6 py-24 md:px-10"
+  >
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-7">
+        <p class="eyebrow">{eyebrow}</p>
+
+        <h1 class="mt-8 text-display text-fg">{name}</h1>
+
+        <p class="mt-6 text-lead font-medium text-fg">{role}</p>
+        <p class="mt-4 max-w-prose text-lead text-muted">{tagline}</p>
+      </div>
+
+      <div class="max-w-[16rem] sm:max-w-[18rem] lg:col-span-4 lg:col-start-9 lg:max-w-none">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={520}
+          format="webp"
+          quality={82}
+          loading="eager"
+          class="w-full border border-line"
+        />
+      </div>
+    </div>
+
+    <dl class="mt-14 grid grid-cols-1 border-y border-line sm:grid-cols-3">
+      {
+        meta.map((item, i) => (
+          <div
+            class:list={[
+              'py-4 sm:py-5',
+              i > 0 && 'border-t border-line sm:border-t-0 sm:border-l sm:pl-6',
+              i < meta.length - 1 && 'sm:pr-6',
+            ]}
+          >
+            <dt class="eyebrow">{item.key}</dt>
+            <dd class="mt-2 text-meta text-fg">
+              {item.href ? (
+                <a href={item.href} class="transition-colors duration-150 hover:text-accent">
+                  {item.value}
+                </a>
+              ) : (
+                item.value
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      {ctas.map((cta) => <ExternalLink href={cta.href} class={ctaClass}>{cta.label}</ExternalLink>)}
+    </div>
+  </div>
+</section>

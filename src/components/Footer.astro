@@ -1,0 +1,20 @@
+---
+import { profile } from '../data/profile';
+import ExternalLink from './ExternalLink.astro';
+
+const { email, links, note } = profile.footer;
+const linkClass =
+  'text-meta text-muted transition-colors duration-150 hover:text-accent inline-flex items-center gap-1';
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto max-w-page px-6 py-10 md:px-10">
+    <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <a href={`mailto:${email}`} class={linkClass}>{email}</a>
+        {links.map((link) => <ExternalLink href={link.href} class={linkClass}>{link.label}</ExternalLink>)}
+      </div>
+      <p class="eyebrow">{note}</p>
+    </div>
+  </div>
+</footer>

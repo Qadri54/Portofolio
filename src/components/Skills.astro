@@ -1,0 +1,26 @@
+---
+import Section from './Section.astro';
+import { profile } from '../data/profile';
+---
+
+<Section id="skills" label="Skills" wide last>
+  {/* Same hairline lattice as the project feature grid: border-t/l on the
+      wrapper, border-b/r per cell, so edges never double. */}
+  <div class="grid grid-cols-1 border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+    {
+      profile.skills.map((group) => (
+        <div class="border-b border-r border-line p-6">
+          <p class="eyebrow">{group.label}</p>
+          <ul class="mt-5 space-y-2.5">
+            {group.items.map((item) => (
+              <li class="flex items-center gap-2.5 text-body text-fg">
+                {group.emphasis && <span class="size-1 shrink-0 bg-accent" aria-hidden="true" />}
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>

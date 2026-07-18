@@ -1,0 +1,111 @@
+---
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import ExternalLink from './ExternalLink.astro';
+import { profile } from '../data/profile';
+
+const p = profile.project;
+const [repo, live] = p.links;
+
+const linkClass =
+  'inline-flex items-center gap-1.5 text-meta text-fg transition-colors duration-150 hover:text-accent';
+---
+
+<Section id="project" label="Featured Project" wide>
+  {/* Header — breaks the grid to full container width */}
+  <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+    <div>
+      <h3 class="text-h2 text-fg">{p.name}</h3>
+      <p class="mt-2 text-lead text-muted">{p.subtitle}</p>
+      <p class="mt-1 text-meta text-subtle">{p.client}</p>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-2 md:pt-2">
+      <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+      <span class="text-label font-mono uppercase text-accent">{p.status}</span>
+    </div>
+  </div>
+
+  <p class="mt-6 max-w-prose text-body text-muted">{p.summary}</p>
+
+  <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+    <ExternalLink href={repo.href} arrow class={linkClass}>{repo.label}</ExternalLink>
+
+    <span class="inline-flex items-center gap-2">
+      <ExternalLink href={live.href} arrow class={linkClass}>{live.label}</ExternalLink>
+      {/* The destination is plain HTTP — browsers will flag it as "Not secure",
+          so say so up front rather than surprising the visitor. */}
+      <span class="border border-line px-1.5 py-1 text-label font-mono uppercase text-subtle">
+        http
+      </span>
+    </span>
+  </div>
+
+  {/* Metric strip — the densest accent moment on the page */}
+  <div class="mt-14 grid grid-cols-2 border-l border-t border-line md:grid-cols-4">
+    {
+      p.metrics.map((metric) => (
+        <div class="border-b border-r border-line p-5 md:p-6">
+          <p class="text-metric text-accent">{metric.value}</p>
+          <p class="eyebrow mt-2.5">{metric.label}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  {/* Architecture + stack */}
+  <div class="mt-8 border border-line bg-elevated p-6 md:p-8">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-h3">
+      {
+        p.architecture.map((step, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true" class="text-subtle">→</span>}
+            <span class="text-fg">{step}</span>
+          </>
+        ))
+      }
+    </div>
+
+    <p class="mt-4 max-w-prose text-meta text-muted">{p.architectureNote}</p>
+
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {
+        p.stack.map((tech) => (
+          <li class="border border-line px-3 py-1.5 text-meta text-muted">{tech}</li>
+        ))
+      }
+    </ul>
+  </div>
+
+  {/* Feature grid — 7 features plus a terminal cell makes 8, which resolves
+      cleanly at 2 and 4 columns. Seven is prime and fights every grid. */}
+  <div class="mt-8 grid grid-cols-1 border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+    {
+      p.features.map((feature) => (
+        <div class="group border-b border-r border-line p-6 transition-colors duration-150 ease-out-subtle hover:bg-elevated">
+          <Icon
+            name={feature.icon}
+            class="text-subtle transition-colors duration-150 group-hover:text-accent"
+          />
+          <h4 class="mt-4 text-body font-semibold tracking-tight text-fg">{feature.title}</h4>
+          <p class="mt-2 text-meta text-muted">{feature.description}</p>
+        </div>
+      ))
+    }
+
+    <ExternalLink
+      href={repo.href}
+      class="group flex flex-col justify-between gap-8 border-b border-r border-line p-6 transition-colors duration-150 ease-out-subtle hover:bg-elevated"
+    >
+      <Icon
+        name="arrow-up-right"
+        class="text-subtle transition-colors duration-150 group-hover:text-accent"
+      />
+      <span
+        class="text-body font-semibold tracking-tight text-muted transition-colors duration-150 group-hover:text-fg"
+      >
+        View source on GitHub
+      </span>
+    </ExternalLink>
+  </div>
+</Section>

@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import Section from './Section.astro';
+import { profile } from '../data/profile';
+
+// The BNSP credential leads as a text card; the two awards follow as thumbnails.
+// Splitting them this way avoids a three-column row where one card is twice
+// the height of the others.
+const [primary, ...awards] = profile.certifications;
+
+const rows = [
+  primary.credentialId && { key: 'Credential', value: primary.credentialId, mono: true },
+  { key: 'Issued', value: primary.issued },
+  primary.expires && { key: 'Valid until', value: primary.expires, accent: true },
+].filter(Boolean) as { key: string; value: string; mono?: boolean; accent?: boolean }[];
+---
+
+<Section id="certifications" label="Certifications" wide>
+  <div class="border border-line">
+    {/* Primary credential — text only */}
+    <div class="grid grid-cols-1 gap-10 p-6 md:grid-cols-12 md:p-8">
+      <div class="md:col-span-5">
+        <p class="eyebrow">{primary.issuerFull ?? primary.issuer}</p>
+        <h3 class="mt-4 text-h3 text-fg">{primary.name}</h3>
+        {primary.nameLocal && <p class="mt-1 text-meta text-muted">{primary.nameLocal}</p>}
+
+        <dl class="mt-6 border-t border-line">
+          {
+            rows.map((row) => (
+              <div class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
+                <dt class="eyebrow">{row.key}</dt>
+                <dd
+                  class:list={[
+                    'text-meta text-right',
+                    row.mono && 'font-mono',
+                    row.accent ? 'text-accent' : 'text-fg',
+                  ]}
+                >
+                  {row.value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      {
+        primary.competencies && (
+          <div class="md:col-span-7">
+            <p class="eyebrow">{primary.competencies.length} competency units</p>
+            <ul class="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+              {primary.competencies.map((unit) => (
+                <li>
+                  <p class="font-mono text-label uppercase text-subtle">{unit.code}</p>
+                  <p class="mt-1 text-meta text-muted">{unit.title}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+
+    {/* Documents — thumbnails. One is A4 portrait and two are landscape, so
+        each sits in a shared 4:3 frame with object-contain: the cells stay a
+        uniform height and nothing gets cropped. The frame reserves the space,
+        so the mixed aspect ratios cost nothing in layout shift. */}
+    <div class="grid grid-cols-1 border-t border-line lg:grid-cols-3">
+      {
+        awards.map((award, i) => (
+          <figure
+            class:list={['p-6 md:p-8', i > 0 && 'border-t border-line lg:border-t-0 lg:border-l']}
+          >
+            <div class="flex aspect-[4/3] items-center justify-center border border-line bg-elevated p-4">
+              {award.thumbnail && (
+                <Image
+                  src={award.thumbnail.src}
+                  alt={award.thumbnail.alt}
+                  width={640}
+                  format="webp"
+                  quality={72}
+                  loading="lazy"
+                  decoding="async"
+                  layout="none"
+                  class="max-h-full w-auto max-w-full object-contain"
+                />
+              )}
+            </div>
+            <figcaption class="mt-5">
+              <p class="text-body text-fg">{award.name}</p>
+              {award.nameLocal && <p class="mt-0.5 text-meta text-muted">{award.nameLocal}</p>}
+              <p class="mt-1 text-meta text-muted">{award.issuer}</p>
+              <p class="eyebrow mt-2.5">{award.issued}</p>
+              {award.credentialId && (
+                <p class="mt-2 font-mono text-label uppercase text-subtle">{award.credentialId}</p>
+              )}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</Section>

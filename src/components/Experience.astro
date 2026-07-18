@@ -1,0 +1,40 @@
+---
+import Section from './Section.astro';
+import { profile } from '../data/profile';
+
+const kindLabel = { work: 'Internship', leadership: 'Leadership' } as const;
+---
+
+<Section id="experience" label="Experience" wide>
+  {/* No rail and no dots — the period sitting in its own gutter column is what
+      makes this read as a timeline. */}
+  <ul class="border-t border-line">
+    {
+      profile.experience.map((role) => (
+        <li class="grid grid-cols-1 gap-x-10 gap-y-4 border-b border-line py-10 md:grid-cols-12">
+          <div class="md:col-span-3">
+            <p class="eyebrow">{role.period}</p>
+            <p class="mt-2 text-label font-mono uppercase text-accent">{kindLabel[role.kind]}</p>
+          </div>
+
+          <div class="md:col-span-9">
+            <h3 class="text-h3 text-fg">{role.title}</h3>
+            <p class="mt-1.5 text-meta text-muted">{role.org}</p>
+
+            <ul class="mt-5 space-y-2.5 border-l border-line pl-5">
+              {role.bullets.map((bullet) => <li class="text-body text-muted">{bullet}</li>)}
+            </ul>
+
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {role.tags.map((tag) => (
+                <li class="border border-line px-2.5 py-1 text-label font-mono uppercase text-subtle">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

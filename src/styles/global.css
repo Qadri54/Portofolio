@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Tailwind 4 is CSS-first — this block replaces
+   tailwind.config.js and generates the utility classes.
+
+   Contrast ratios are against the page background #0A0A0A, computed with the
+   WCAG relative-luminance formula.
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Surfaces */
+  --color-bg: #0a0a0a;
+  --color-elevated: #111111;
+
+  /* Text */
+  --color-fg: #ededed;     /* 16.9:1  AAA */
+  --color-muted: #a1a1a1;  /*  7.7:1  AAA — body copy */
+  --color-subtle: #8f8f8f; /*  6.1:1  AA  — eyebrows and non-essential copy only */
+
+  /* Lines. Two tokens, deliberately:
+     --color-line is 1.46:1, which is fine for decorative separators but below
+     the 3:1 floor in WCAG 1.4.11. Anything whose border IS its affordance
+     (bordered links with no fill) must use --color-line-strong at 3.45:1. */
+  --color-line: #2e2e2e;
+  --color-line-strong: #666666;
+
+  /* Accent — used sparingly: links, hover, metrics, one or two single words. */
+  --color-accent: #50e3c2; /* 12.4:1  AAA */
+
+  /* Type scale. Fluid via clamp(); tracking tightens as size grows. */
+  --text-display: clamp(2.75rem, 1.2rem + 6.4vw, 5.25rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 600;
+
+  --text-h2: clamp(1.75rem, 1.1rem + 2.2vw, 2.5rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.032em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.024em;
+  --text-h3--font-weight: 600;
+
+  --text-metric: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  --text-metric--line-height: 1;
+  --text-metric--letter-spacing: -0.03em;
+  --text-metric--font-weight: 600;
+
+  --text-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+  --text-lead--letter-spacing: -0.014em;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-body--letter-spacing: -0.011em;
+
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.55;
+  --text-meta--letter-spacing: -0.006em;
+
+  /* The one place tracking goes POSITIVE: tiny uppercase eyebrows. The
+     contrast against the -0.04em display type is the whole Geist idiom. */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.09em;
+  --text-label--font-weight: 500;
+
+  /* Layout */
+  --container-page: 68rem;
+  --container-prose: 40rem;
+
+  /* Motion */
+  --ease-out-subtle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* `inline` is REQUIRED here. These reference variables that Astro's <Font />
+   component defines on :root at runtime. Without `inline`, Tailwind resolves
+   the value at build time, --font-geist is not yet defined, and font-sans
+   silently falls back to the system stack. */
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color-scheme: dark; /* native scrollbars and form controls go dark */
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    letter-spacing: -0.011em;
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* The sticky nav is 3.5rem tall. Without this, anchored sections land
+     underneath it — the most commonly missed bug in sticky-nav single-pagers. */
+  section[id],
+  :target {
+    scroll-margin-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  /* Nothing on this page moves — hover only touches colour, border-colour and
+     opacity. This block is a backstop, not the mechanism. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Small uppercase mono label used for section eyebrows and metadata keys. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: 1;
+  letter-spacing: 0.09em;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-subtle);
+}

@@ -1,0 +1,37 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# Privacy: source documents carrying personal identifiers must never enter this
+# repo. The real guarantee is that they live in the parent directory, outside
+# it; these rules are a second layer.
+#
+# Anchored to the repo root on purpose. An unanchored `Pertamina*` matches at
+# any depth, and git sets core.ignorecase=true on Windows — which would have
+# silently excluded src/assets/certs/pertamina-appreciation.jpg, the redacted
+# asset the build imports.
+*.pdf
+/Pertamina_Cv.*
+/foto_pribadi.*
+/sertifikat_*

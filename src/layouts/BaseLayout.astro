@@ -1,0 +1,59 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const { title, description } = profile.meta;
+
+// Astro rewrites asset paths for `base` automatically, but a hand-written
+// absolute href is left alone — so this one has to be built from BASE_URL or
+// it 404s on a project-site deployment. Trailing slash is normalised because
+// BASE_URL carries one only in some configurations.
+const favicon = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0A0A0A" />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en" />
+    <meta name="twitter:card" content="summary" />
+
+    {/* Preload the sans — it renders above the fold. Mono is labels only. */}
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" />
+  </head>
+
+  <body class="bg-bg text-fg antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-line-strong focus:bg-elevated focus:px-4 focus:py-2.5 focus:text-meta focus:text-fg"
+    >
+      Skip to content
+    </a>
+
+    <Nav />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

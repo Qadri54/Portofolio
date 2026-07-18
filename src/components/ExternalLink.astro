@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  class?: string;
+  arrow?: boolean;
+}
+
+const { href, class: className = '', arrow = false } = Astro.props;
+
+// Only http(s) destinations open in a new tab. mailto: and tel: must not.
+const isExternal = /^https?:\/\//i.test(href);
+const external = isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a href={href} class={className} {...external}>
+  <slot />
+  {arrow && <Icon name="arrow-up-right" size={14} class="shrink-0" />}
+  {isExternal && <span class="sr-only"> (opens in a new tab)</span>}
+</a>
